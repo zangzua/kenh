@@ -193,7 +193,7 @@ button:not(:disabled):active,.btn:active{transform:translateY(3px)}
 <div id="sky"><header><h1><img src="chu.png" width="560" height="116" alt="Zangzua? Quản lý kênh video"></h1>
 <nav aria-label="Các mục"><a href="#thongke">Thống kê</a><a href="#lich">Lịch</a><a href="#video">Video</a><a href="#kenh">Kênh</a><a href="#ytuong">Ý tưởng</a><a href="#xuhuong">Xu hướng</a></nav>
 <div id="ha"><a id="bell" class="btn" href="#thongbao" aria-label="Thông báo"><svg viewBox="0 0 12 12" width="24" height="24" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M5 0h2v1h1v1h1v1h1v4h1v1h1v1H0V8h1V7h1V3h1V2h1V1h1zM4 10h4v1H7v1H5v-1H4z"/></svg><b id="bn" hidden></b></a><button id="addV" class="main">Đăng video</button></div></header>
-<div id="hero" hidden><div><div id="tsum"></div><div id="sb"><button id="sync">Cập nhật</button><span id="syn" role="status"></span></div></div><div id="mat"><img src="mat.png" width="400" height="396" alt=""><svg viewBox="0 0 400 396" aria-hidden="true" shape-rendering="crispEdges"><path fill="#fefefe" d="M93 191h86v38H93zM223 158h86v71h-86z"/><g class="pu"><path fill="#020101" d="M148 191h30v31h-30zM277 191h31v31h-31z"/></g><path class="mi" fill="#fdcb72" d="M92 190h88v40H92zM222 157h88v73h-88z"/></svg></div></div></div>
+<div id="hero" hidden><div><div id="tsum"></div><div id="sb"><button id="sync">Cập nhật</button><button id="ytl">Cập nhật YouTube</button><span id="yts" role="status"></span><span id="syn" role="status"></span></div></div><div id="mat"><img src="mat.png" width="400" height="396" alt=""><svg viewBox="0 0 400 396" aria-hidden="true" shape-rendering="crispEdges"><path fill="#fefefe" d="M93 191h86v38H93zM223 158h86v71h-86z"/><g class="pu"><path fill="#020101" d="M148 191h30v31h-30zM277 191h31v31h-31z"/></g><path class="mi" fill="#fdcb72" d="M92 190h88v40H92zM222 157h88v73h-88z"/></svg></div></div></div>
 <main>
 <div id="demo" class="row sp" hidden><span id="demot"></span><button id="exit" class="main">Dùng dữ liệu của tôi</button></div>
 <p id="warn" class="err" role="status" hidden></p>
@@ -515,7 +515,7 @@ function rStats(){
   const pct=v=>rate(v)<0?'':(rate(v)*100).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%',di=(l,n)=>`<div><dt>${l}</dt><dd>${n}</dd></div>`,CD=D.meta.sync?.daily||{};
   $('tcmp').hidden=!vs.length;
   const wp=new Set(w.flatMap(v=>vch(v).map(c=>D.channels[c].pf)));
-  $('tsum').innerHTML=`<b class="big">${w.length?fmt(S(w,'views')):'–'}</b>lượt xem${wp.size===1?' '+PF[[...wp][0]]:''}${G.length?` <span class="up">${GN<0?'−':'+'}${fmt(Math.abs(GN))} từ ${dm(GD)}</span>`:''}`;
+  $('tsum').innerHTML=`<b class="big">${w.length?fmt(S(w,'views')):'–'}</b>lượt xem${wp.size===1?' '+PF[[...wp][0]]:''}${GN?` <span class="up">${GN<0?'−':'+'}${fmt(Math.abs(GN))} từ ${dm(GD)}</span>`:''}`;
   // gộp cùng một video đăng trên TikTok và YouTube thành một dòng
   const rows=merged(vs);
   rows.reverse();if(by!=='date')rows.sort((a,b)=>by==='rate'?b.r-a.r:(b.n??-1)-(a.n??-1));
@@ -552,7 +552,7 @@ const cut=t=>{const x=String(t||'').replace(/#\S+/g,'').replace(/\s+/g,' ').trim
 const when=x=>{const m=String(x||'').match(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)?$/);if(!m)return{date:day(x),time:''};const d=new Date(Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5]));return{date:iso(d),time:String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}};
 const nn=x=>x==null||x===''||!Number.isFinite(+x)?null:Math.round(+x);
 const MET={tiktok:{v:['TKPO02','TKPO03','TKPO05','TKPO07','TKPO08','TKPO09','TKPO10','TKPO06'],f:'TKEV07',d:'TKEV12',g:['TKEV08']},youtube:{v:['YTVP02','YTVP05','YTVP17','YTVP06','YTVP09','YTVP11','YTVP12'],f:'YTEV01',d:'YTEV02',g:['YTEV05','YTEV06'],x:['YTEV14','YTEV16','YTEV18']}};
-function synText(){const m=D.meta.sync;$('sync').disabled=syncing||demo;$('sync').hidden=demo;$('syn').textContent=demo?'':syncing?'Đang lấy lượt xem mới…':synMsg||(m?.at?new Date(m.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric'}):'')}
+function synText(){const m=D.meta.sync;$('sync').disabled=syncing||demo;$('sync').hidden=demo;$('syn').textContent=demo?'':syncing?'Đang lấy lượt xem mới…':synMsg||(m?.at?'TikTok '+new Date(m.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric'}):'')}
 const brandOf=(c,brands)=>{const h=(String(c.url).match(/@([\w.-]+)/)||[])[1]?.toLowerCase(),yt=c.ytId||(String(c.url).match(/channel\/(UC[\w-]{22})/)||[])[1];return brands.find(b=>{const n=b.networksData||{};return c.pf==='tiktok'?h&&String(n.tiktokData||'').toLowerCase()===h:yt&&n.youtubeData===yt})};
 const caller=async()=>{const mcp=await window.claude?.use?.('mcp');if(!mcp)throw{code:'server_not_connected'};return async(t,a)=>{const x=await mcp.callTool(SRV,t,a);const y=x.payload??x.content?.find(b=>b.type==='text')?.text;try{return typeof y==='string'?JSON.parse(y):y}catch{return y}}};
 async function sync(auto){tried=true;return;
@@ -609,24 +609,47 @@ const loi=t=>{const e=$('ym');if(e){e.textContent=t;e.className='err'}},noi=t=>{
 const ban=b=>{yx=b||null;const y=$('yb');if(y){y.textContent=b?'Dừng':'Đăng lên YouTube';$('cancel').disabled=!!b;for(const e of $('form').elements)if(e!==y&&e.id!=='cancel'&&(e.name||e.id==='yf'))e.disabled=!!b;$('yp').hidden=!b}};
 const vi=(c,r)=>({quotaExceeded:'Hôm nay đã hết lượt đăng. Mai thử lại nhé.',uploadLimitExceeded:'Kênh đã đạt giới hạn số video đăng trong ngày.',youtubeSignupRequired:'Tài khoản Google này chưa có kênh YouTube.',invalidTitle:'YouTube không nhận tiêu đề này.',invalidDescription:'YouTube không nhận mô tả này.',accessNotConfigured:'Chưa bật YouTube Data API trong Google Cloud.'})[r]||(c===401?'Phiên đăng nhập đã hết. Bấm đăng lại.':'YouTube báo lỗi '+(c||'')+(r?' ('+r+')':'')+'.');
 const ly=t=>{try{return JSON.parse(t).error.errors[0].reason}catch{return''}};
+const vao=async()=>{if(!tok||tok.h<Date.now())tok=await new Promise(ok=>google.accounts.oauth2.initTokenClient({client_id:CID,scope:GA+'auth/youtube.upload '+GA+'auth/youtube.readonly',prompt:'select_account',callback:x=>ok(x.access_token&&google.accounts.oauth2.hasGrantedAllScopes(x,GA+'auth/youtube.upload',GA+'auth/youtube.readonly')?{t:x.access_token,h:Date.now()+(x.expires_in-60)*1e3}:null),error_callback:()=>ok(null)}).requestAccessToken());return tok};
+const yget=async(u,A,signal)=>{const c=await fetch(GA+'youtube/v3/'+u,{headers:A,signal}),t=await c.text();if(!c.ok){if(c.status===401)tok=null;throw vi(c.status,ly(t))}return JSON.parse(t)};
+const kenh=async(A,g)=>{const k=(await yget('channels?part=snippet,contentDetails,statistics&mine=true',A,g)).items?.[0],can=(chans().find(c=>c.pf==='youtube')?.url.match(/@[\w.-]+/)||[])[0];if(!k)throw vi(0,'youtubeSignupRequired');
+  if(can&&(k.snippet.customUrl||'').toLowerCase()!==can.toLowerCase()){tok=null;throw 'Đây là kênh '+k.snippet.title+', không phải '+can+'. Bấm lại và chọn đúng kênh.'}return k};
+// ---- số YouTube lấy thẳng từ YouTube, lưu trên máy này, đắp lên số liệu chung
+let ytM=null;const ytD=()=>{try{return JSON.parse(localStorage.getItem('zz_yt'))||ytM}catch{return ytM}},ytL=o=>{ytM=o;try{localStorage.setItem('zz_yt',JSON.stringify(o))}catch{}};
+const giay=t=>{const m=String(t||'').match(/^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);return m?(+m[1]||0)*86400+(+m[2]||0)*3600+(+m[3]||0)*60+(+m[4]||0):null};
+async function ytMoi(k,A,them){
+  const ids=new Set(them||[]);let pg='';for(let i=0;i<4;i++){const q=await yget('playlistItems?part=contentDetails&maxResults=50&playlistId='+encodeURIComponent(k.contentDetails.relatedPlaylists.uploads)+(pg?'&pageToken='+pg:''),A);for(const x of q.items||[])ids.add(x.contentDetails.videoId);if(!(pg=q.nextPageToken))break}
+  const cu=ytD(),at=Date.now(),v={},tin=[],L=[...ids];
+  for(let i=0;i<L.length;i+=50)for(const x of(await yget('videos?part=snippet,statistics,status,contentDetails&maxResults=50&id='+L.slice(i,i+50).join(','),A)).items||[]){
+    const z=x.statistics||{},o=cu?.v?.[x.id],n={t:x.snippet.title,p:x.snippet.publishedAt,s:x.status?.privacyStatus,d:giay(x.contentDetails?.duration),views:nn(z.viewCount),likes:nn(z.likeCount),cmts:nn(z.commentCount)},q=Object.entries(o?.pts||{});
+    if(n.views!=null&&(!q.length||q[q.length-1][1]!==n.views))q.push([String(Math.floor(at/6e4)),n.views]);n.pts=Object.fromEntries(q.slice(-100));v[x.id]=n;
+    const y=o&&tang(o,n,{likes:'likes',cmts:'cmts',views:'views'});if(y)tin.push({at,y:x.id,t:n.t,x:y})}
+  const fol=k.statistics?.hiddenSubscriberCount?null:nn(k.statistics?.subscriberCount);if(cu?.fol!=null&&fol>cu.fol)tin.unshift({at,x:{fol:fol-cu.fol}});
+  ytL({at,fol,v,tin:[...tin,...(cu?.tin||[])].slice(0,150)});chong();goH='';render()}
+const goc={};
+function chong(){if(Object.keys(goc).length<COLS.length)return;const y=ytD(),c=Object.keys(goc.channels).find(c=>goc.channels[c].pf==='youtube');for(const k of COLS)real[k]=goc[k];if(!y||!c)return;
+  const vs={...goc.videos},map={};for(const[id,v]of Object.entries(goc.videos)){const m=String(v.link||'').match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);if(m)map[m[1]]=id}
+  for(const[q,n]of Object.entries(y.v)){const d=new Date(n.p),id=map[q]||(map[q]='yt_'+q),o=vs[id];vs[id]={title:cut(n.t)+(n.s==='private'?' (riêng tư)':''),ch:[c],date:iso(d),time:String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),status:'posted',link:'https://www.youtube.com/watch?v='+q,...o,...Object.fromEntries([['views',n.views],['likes',n.likes],['cmts',n.cmts],['dur',n.d]].filter(a=>a[1]!=null)),pts:n.pts}}
+  real.videos=vs;if(y.fol!=null){const d=iso(new Date(y.at));real.stats={...goc.stats,[c+'_'+d]:{ch:c,date:d,fol:y.fol,view:null}}}
+  const t=y.tin.map(t=>({ch:c,at:t.at,x:t.x,...(t.y?{id:map[t.y],t:t.t}:{})}));if(t.length)real.meta={...goc.meta,tin:{l:[...t,...(goc.meta.tin?.l||[])].sort((a,b)=>b.at-a.at)}}}
+let ytB=false;function ytChu(t){const y=ytD();$('ytl').disabled=ytB;$('ytl').textContent=ytB?'Đang lấy…':'Cập nhật YouTube';$('yts').textContent=t||(y?'YouTube '+new Date(y.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric'}):'')}
+async function ytCap(){if(ytB)return;if(!window.google?.accounts?.oauth2){ytChu('Chưa tải được phần đăng nhập Google. Chờ vài giây rồi bấm lại.');tai().catch(()=>{});return}
+  ytB=true;ytChu();let t='';try{if(!await vao())throw 'Chưa đăng nhập xong hoặc chưa đánh dấu đủ quyền YouTube.';const A={Authorization:'Bearer '+tok.t};await ytMoi(await kenh(A),A)}catch(e){t=typeof e==='string'?e:'Không kết nối được YouTube. Hãy thử lại.'}ytB=false;ytChu(t)}
 async function dang(){
   const o=vals(),f=$('yf').files[0],t=o.title.trim(),d=[o.cap.trim(),o.tags.trim()].filter(Boolean).join('\n\n');
   if(!f)return loi('Hãy chọn file video.');if(!t)return loi('Hãy nhập tiêu đề.');if(/[<>]/.test(t+d))return loi('YouTube không nhận dấu < và > trong tiêu đề hoặc mô tả.');if(new Blob([d]).size>5000)return loi('Mô tả quá dài.');if(!o.kids)return loi('Hãy chọn video có dành cho trẻ em không.');
   if(!window.google?.accounts?.oauth2){loi('Chưa tải được phần đăng nhập Google. Chờ vài giây rồi bấm lại.');tai().catch(()=>{});return}
   noi('Chọn tài khoản có kênh Zangzua…');
-  if(!tok||tok.h<Date.now()){tok=await new Promise(ok=>google.accounts.oauth2.initTokenClient({client_id:CID,scope:GA+'auth/youtube.upload '+GA+'auth/youtube.readonly',prompt:'select_account',callback:x=>ok(x.access_token&&google.accounts.oauth2.hasGrantedAllScopes(x,GA+'auth/youtube.upload',GA+'auth/youtube.readonly')?{t:x.access_token,h:Date.now()+(x.expires_in-60)*1e3}:null),error_callback:()=>ok(null)}).requestAccessToken());if(!tok)return loi('Chưa đăng nhập xong hoặc chưa đánh dấu đủ quyền YouTube.')}
+  if(!await vao())return loi('Chưa đăng nhập xong hoặc chưa đánh dấu đủ quyền YouTube.');
   const A={Authorization:'Bearer '+tok.t},ac=new AbortController();let gui=false;ban({stop:()=>ac.abort()});
   try{
-    const c=await fetch(GA+'youtube/v3/channels?part=snippet&mine=true',{headers:A,signal:ac.signal}),ct=await c.text();if(!c.ok){if(c.status===401)tok=null;throw vi(c.status,ly(ct))}
-    const k=JSON.parse(ct).items?.[0],can=(chans().find(c=>c.pf==='youtube')?.url.match(/@[\w.-]+/)||[])[0];if(!k)throw vi(0,'youtubeSignupRequired');
-    if(can&&(k.snippet.customUrl||'').toLowerCase()!==can.toLowerCase()){tok=null;throw 'Đây là kênh '+k.snippet.title+', không phải '+can+'. Bấm đăng lại và chọn đúng kênh.'}
+    const k=await kenh(A,ac.signal);
     noi('Đang tải lên kênh '+k.snippet.title+'…');
     const s=await fetch(GA+'upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{method:'POST',signal:ac.signal,headers:{...A,'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':f.type||'application/octet-stream'},body:JSON.stringify({snippet:{title:t,description:d,tags:(o.tags.match(/[^\s#,]+/g)||[]).slice(0,30),categoryId:'27'},status:{privacyStatus:o.priv,selfDeclaredMadeForKids:o.kids==='1'}})});
     if(!s.ok)throw vi(s.status,ly(await s.text()));const u=s.headers.get('Location');if(!u)throw 'YouTube không trả địa chỉ tải lên.';
     const v=await new Promise((ok,no)=>{const x=new XMLHttpRequest;x.open('PUT',u);x.setRequestHeader('Content-Type',f.type||'application/octet-stream');x.upload.onprogress=e=>{if(e.lengthComputable){const p=Math.floor(e.loaded/e.total*100);$('yp').firstChild.style.width=p+'%';noi(p<100?'Đang tải lên '+p+'%':'YouTube đang nhận video…')}};x.onload=()=>x.status<300?ok(JSON.parse(x.responseText)):no(vi(x.status,ly(x.responseText)));x.onerror=()=>no('mang');x.onabort=()=>no({name:'AbortError'});ac.signal.addEventListener('abort',()=>x.abort());gui=true;x.send(f)});
-    ban();$('yf').value='';$('ym').className='';$('ym').innerHTML='Đã đăng lên '+esc(k.snippet.title)+'. <a href="https://youtu.be/'+esc(v.id)+'" target="_blank" rel="noopener">Xem video</a>. YouTube cần vài phút để xử lý.';
+    ban();$('yf').value='';$('ym').className='';$('ym').innerHTML='Đã đăng lên '+esc(k.snippet.title)+'. <a href="https://youtu.be/'+esc(v.id)+'" target="_blank" rel="noopener">Xem video</a>. YouTube cần vài phút để xử lý.';ytMoi(k,A,[v.id]).then(()=>ytChu(),()=>{});
   }catch(e){ban();loi(e?.name==='AbortError'?(gui?'Đã dừng. Nếu đã gần xong, hãy kiểm tra YouTube trước khi đăng lại.':'Đã dừng.'):typeof e==='string'&&e!=='mang'?e:gui?'Mất mạng giữa chừng. Hãy kiểm tra YouTube trước khi đăng lại.':'Không kết nối được YouTube. Hãy thử lại.')}}
-if(CID){tai().catch(()=>{});$('form').addEventListener('click',e=>{if(e.target.closest('#yb'))yx?yx.stop():dang()});$('dlg').addEventListener('cancel',e=>{if(yx)e.preventDefault()});addEventListener('beforeunload',e=>{if(yx)e.preventDefault()})}
+if(CID){tai().catch(()=>{});ytChu();$('ytl').onclick=e=>{e.stopPropagation();ytCap()};$('form').addEventListener('click',e=>{if(e.target.closest('#yb'))yx?yx.stop():dang()});$('dlg').addEventListener('cancel',e=>{if(yx)e.preventDefault()});addEventListener('beforeunload',e=>{if(yx)e.preventDefault()})}
 const bao=(b,t,n=1600)=>{b.dataset.cu??=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=b.dataset.cu??b.textContent,n)};
 const close=()=>{$('dlg').close()};
 const newCh=()=>open({kind:'channel'},{pf:'tiktok'}),newV=()=>open({kind:'view',id:'@dang'},nhap());
@@ -700,7 +723,7 @@ async function connect(){
   const off=e=>{clearTimeout(timer);dead=e==='none'?'Không mở được nơi lưu dữ liệu. Hãy mở trang khi đã đăng nhập Claude.':'Mất kết nối với dữ liệu. Hãy mở lại trang.';loaded.clear();render()};
   try{db=await window.claude?.use?.('db')}catch{}
   if(!db)return off('none');
-  for(const c of COLS)db.collection(c).onSnapshot(s=>{real[c]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache)loaded.add(c);if(loaded.size===COLS.length){clearTimeout(timer);dead='';if(!tried)setTimeout(()=>sync(true),0)}render()},off);
+  for(const c of COLS)db.collection(c).onSnapshot(s=>{goc[c]=real[c]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));chong();if(!s.metadata.fromCache)loaded.add(c);if(loaded.size===COLS.length){clearTimeout(timer);dead='';if(!tried)setTimeout(()=>sync(true),0)}render()},off);
 }
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({week,demo:demo?D:null,q:$('q').value,d:dlg?{kind:dlg.kind,id:dlg.id,ch:dlg.ch}:null,x:dlg?vals():null}));
