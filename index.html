@@ -157,12 +157,30 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}details .two{margin-top:6px
 .err{color:var(--red);font-weight:500}.hist{max-height:180px;overflow:auto}.hist .row{border-top:1px solid var(--line);font-size:14px}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--btn);color:var(--btnink);padding:6px 8px 6px 18px;border-radius:0;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:9;min-height:52px}
 #toast button:hover{background:#fff3}#toast button{white-space:nowrap;background:none;color:inherit;border-color:currentColor}
+
+/* chuyển động */
+#mat{position:relative;align-self:end;margin-bottom:-26px;cursor:pointer}#mat svg{position:absolute;left:0;top:0;width:100%;display:none}#hero #mat img{margin-bottom:0}@media(max-width:620px){#hero>#mat{grid-area:1/2;z-index:0;padding:0;margin-top:96px;align-self:end}#hero #mat img{margin-top:0}#hero>div:first-child{pointer-events:none}#sb{pointer-events:auto}}
+@media(prefers-reduced-motion:no-preference){
+#sky{animation:may 50s steps(100) -22s infinite alternate}#sky.low{animation:none}
+@keyframes may{from{background-position:34% 92px,82% 210px,24% 250px,-4% 96px,0 0}to{background-position:62% 92px,52% 210px,46% 250px,-4% 96px,0 0}}
+#mat svg{display:block}#mat{animation:tho 1.6s steps(2) infinite alternate}@keyframes tho{to{transform:translateY(8px)}}
+#mat.nhay{animation:hop .18s steps(3) 4 alternate}
+.mi{opacity:0;animation:chop 4.6s step-end infinite}@keyframes chop{0%{opacity:0}94%{opacity:1}97%{opacity:0}}
+.pu{animation:liec 9s step-end infinite}@keyframes liec{0%,62%{transform:none}34%{transform:translateX(-27px)}38%{transform:translateX(-54px)}58%{transform:translateX(-27px)}}
+.theo .pu{animation:none;transform:translateX(var(--x,0))}
+.tile.like svg{animation:tim 1.1s step-end infinite}@keyframes tim{0%,30%{transform:none}15%,45%{transform:scale(1.16)}}
+.go .tile,.go .cd,.go #goals,.go .col,.go .ch,.go #grid{animation:len .32s steps(5) backwards}.go .tile:nth-child(2){animation-delay:.06s}.go .tile:nth-child(3){animation-delay:.12s}.go .tile:nth-child(4){animation-delay:.18s}@keyframes len{from{transform:translateY(26px);opacity:0}}
+.go .hb em i,.go .gb i{transform-origin:0 50%;animation:moc .7s steps(12) .15s backwards}@keyframes moc{from{transform:scaleX(0)}}
+.go g[data-tip]>rect:not(.hit){transform-box:fill-box;transform-origin:50% 100%;animation:cao .6s steps(10) .15s backwards}@keyframes cao{from{transform:scaleY(0)}}
+button:not(:disabled):active,.btn:active{transform:translateY(3px)}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:620px){#sky{animation-name:may2}@keyframes may2{from{background-position:8% 176px,96% 184px,0 0,0 0,0 0}to{background-position:46% 176px,66% 184px,0 0,0 0,0 0}}}
 #addCh,[data-add],[data-stat],[data-ch],.next,#fst,.col:not([data-s=posted]),.cd:has(>#ai),#sync,#imp,#mkb,#try,#first,[data-goal],[data-ed],#gf,section:has(>#gf){display:none!important}.dg{display:grid;gap:12px}.dg textarea{width:100%;resize:vertical}#ytf{border:2px solid var(--ink);padding:14px;display:grid;gap:12px;min-width:0;margin:0}#ytf legend{font-weight:700;padding:0 6px}#ytf input,#ytf select{width:100%;min-width:0}#yb{color:#fff;font-weight:700;min-height:52px}#yp{height:14px;background:#f3ead9}#yp i{display:block;height:100%;width:0;background:#d3121a}#ym{margin:0;font-weight:600}#ym:empty{display:none}.noi{display:grid;grid-template-columns:1fr 1fr;gap:10px}.noi .btn{min-height:52px;color:#fff;font-weight:700}@media(max-width:620px){.noi{grid-template-columns:1fr 1fr}.noi .m{grid-column:1/-1}}.dg .m{background:#ffee06;color:#1e1610}.dg .t{background:#007a88}.dg .y{background:#d3121a}#board{display:block!important}#board .col{width:auto;max-width:none}.card,.ev{cursor:pointer}@media(min-width:700px){#board .col{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}#board .col>.row{grid-column:1/-1}#board .card{margin:0}}</style></head><body>
 <script>{const d=fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()});window.claude={use:async n=>n!=='db'?null:{collection:c=>({doc:()=>({set:async()=>{throw{code:'view_only'}},delete:async()=>{throw{code:'view_only'}}}),onSnapshot:(f,e)=>{d.then(x=>f({metadata:{fromCache:false},docs:Object.entries(x[c]||{}).map(([id,v])=>({id,data:()=>v}))}),e)}})}}}</script>
 <div id="sky"><header><h1><img src="chu.png" width="560" height="116" alt="Zangzua? Quản lý kênh video"></h1>
 <nav aria-label="Các mục"><a href="#thongke">Thống kê</a><a href="#lich">Lịch</a><a href="#video">Video</a><a href="#kenh">Kênh</a><a href="#ytuong">Ý tưởng</a><a href="#xuhuong">Xu hướng</a></nav>
 <button id="addV" class="main">Đăng video</button></header>
-<div id="hero" hidden><div><div id="tsum"></div><div id="sb"><button id="sync">Cập nhật</button><span id="syn" role="status"></span></div></div><img src="mat.png" width="400" height="396" alt=""></div></div>
+<div id="hero" hidden><div><div id="tsum"></div><div id="sb"><button id="sync">Cập nhật</button><span id="syn" role="status"></span></div></div><div id="mat"><img src="mat.png" width="400" height="396" alt=""><svg viewBox="0 0 400 396" aria-hidden="true" shape-rendering="crispEdges"><path fill="#fefefe" d="M93 191h86v38H93zM223 158h86v71h-86z"/><g class="pu"><path fill="#020101" d="M148 191h30v31h-30zM277 191h31v31h-31z"/></g><path class="mi" fill="#fdcb72" d="M92 190h88v40H92zM222 157h88v73h-88z"/></svg></div></div></div>
 <main>
 <div id="demo" class="row sp" hidden><span id="demot"></span><button id="exit" class="main">Dùng dữ liệu của tôi</button></div>
 <p id="warn" class="err" role="status" hidden></p>
@@ -261,7 +279,14 @@ function render(){
   for(const v of['lich','video','thongke','kenh','ytuong','xuhuong'])$('v-'+v).hidden=!ok||none||v!==h;
   $('hero').hidden=$('v-thongke').hidden;$('sky').className=$('hero').hidden?'low':'';
   if(ok&&!none)({lich:rWeek,video:rBoard,thongke:rStats,kenh:rChans,ytuong:rIdeas,xuhuong:rMarket})[h]();
+  if(ok&&!none&&h!==goH){goH=h;const c=document.body.classList;c.remove('go');void document.body.offsetWidth;c.add('go');clearTimeout(goT);goT=setTimeout(()=>c.remove('go'),1100);if(h==='thongke')dem()}
 }
+// ---- chuyển động: số đếm lên, mắt nhìn theo chuột
+let goH='',goT,demN=0;const em=matchMedia('(prefers-reduced-motion:reduce)');
+function dem(){const e=$('tsum').querySelector('.big'),s=e?.textContent||'',n=+s.replace(/\D/g,''),me=++demN;if(em.matches||document.hidden||n<10)return;const t0=performance.now();e.style.minWidth=e.offsetWidth+'px';
+  const f=t=>{if(!e.isConnected||me!==demN)return;const p=Math.min(1,(t-t0)/900);e.textContent=p<1?fmt(Math.round(n*(1-(1-p)**3))):s;if(p<1)requestAnimationFrame(f);else e.style.minWidth=''};requestAnimationFrame(f);setTimeout(()=>{if(me===demN&&e.isConnected)e.textContent=s},1200)}
+{const m=$('mat');let q=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||q)return;q=requestAnimationFrame(()=>{q=0;if($('hero').hidden)return;const b=m.getBoundingClientRect(),d=(e.clientX-b.left-b.width/2)/b.width;m.classList.add('theo');m.style.setProperty('--x',(d<-1?-54:d<-.35?-36:d<.35?-18:0)+'px')})});
+document.documentElement.addEventListener('pointerleave',()=>m.classList.remove('theo'));m.onclick=()=>{m.classList.remove('nhay');void m.offsetWidth;m.classList.add('nhay')};m.addEventListener('animationend',e=>{if(e.target===m)m.classList.remove('nhay')})}
 
 const F={
  channel(x){return`<h2 id="dt">${dlg.id?'Sửa kênh':'Thêm kênh'}</h2><label>Nền tảng<select id="f-pf" name="pf"><option value="tiktok">TikTok</option><option value="youtube">YouTube</option></select></label><label>Tên kênh<input id="f-name" name="name" maxlength="80"></label><label>Link kênh<input id="f-url" name="url" type="url" placeholder="https://www.tiktok.com/@tenkenh"></label><label>Số video muốn đăng mỗi tuần<input id="f-goal" name="goal" inputmode="numeric"></label><label>Ghi chú<textarea id="f-note" name="note"></textarea></label>`},
