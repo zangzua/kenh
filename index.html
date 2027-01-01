@@ -157,10 +157,10 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}details .two{margin-top:6px
 .err{color:var(--red);font-weight:500}.hist{max-height:180px;overflow:auto}.hist .row{border-top:1px solid var(--line);font-size:14px}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--btn);color:var(--btnink);padding:6px 8px 6px 18px;border-radius:0;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:9;min-height:52px}
 #toast button:hover{background:#fff3}#toast button{white-space:nowrap;background:none;color:inherit;border-color:currentColor}
-#addV,#sync,#imp,#mkb,#try,#first,[data-goal],[data-ed],#gf,section:has(>#gf){display:none!important}@media(max-width:620px){nav{grid-template-columns:1fr 1fr!important}}</style></head><body>
+#addV,#addCh,[data-add],[data-stat],[data-ch],.next,#fst,.col:not([data-s=posted]),.cd:has(>#ai),#sync,#imp,#mkb,#try,#first,[data-goal],[data-ed],#gf,section:has(>#gf){display:none!important}#board{display:block!important}#board .col{width:auto;max-width:none}.card,.ev{cursor:pointer}@media(min-width:700px){#board .col{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}#board .col>.row{grid-column:1/-1}#board .card{margin:0}}</style></head><body>
 <script>{const d=fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()});window.claude={use:async n=>n!=='db'?null:{collection:c=>({doc:()=>({set:async()=>{throw{code:'view_only'}},delete:async()=>{throw{code:'view_only'}}}),onSnapshot:(f,e)=>{d.then(x=>f({metadata:{fromCache:false},docs:Object.entries(x[c]||{}).map(([id,v])=>({id,data:()=>v}))}),e)}})}}}</script>
 <div id="sky"><header><h1><img src="chu.png" width="560" height="116" alt="Zangzua? Quản lý kênh video"></h1>
-<nav aria-label="Các mục"><a href="#thongke">Thống kê</a><a href="#xuhuong">Xu hướng</a></nav>
+<nav aria-label="Các mục"><a href="#thongke">Thống kê</a><a href="#lich">Lịch</a><a href="#video">Video</a><a href="#kenh">Kênh</a><a href="#ytuong">Ý tưởng</a><a href="#xuhuong">Xu hướng</a></nav>
 <button id="addV" class="main">Thêm video</button></header>
 <div id="hero" hidden><div><div id="tsum"></div><div id="sb"><button id="sync">Cập nhật</button><span id="syn" role="status"></span></div></div><img src="mat.png" width="400" height="396" alt=""></div></div>
 <main>
@@ -169,7 +169,7 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}details .two{margin-top:6px
 <div id="load">Đang tải dữ liệu…</div>
 <section id="empty" class="empty" hidden><img src="mat.png" width="120" height="119" alt=""><h2 id="eh">Thêm kênh đầu tiên của bạn</h2><p id="es">Thêm kênh TikTok hoặc YouTube để xem lượt xem và lịch đăng.</p><div class="row"><button class="main" id="first">Thêm kênh</button><button id="try">Xem thử với dữ liệu mẫu</button></div></section>
 <section id="v-lich" hidden><div class="row sp"><div><h2 id="wk"></h2><p class="dim" id="sum"></p></div><div class="row"><button id="prev" aria-label="Tuần trước">←</button><button id="now">Tuần này</button><button id="next" aria-label="Tuần sau">→</button></div></div><div id="grid"></div><div id="days"></div></section>
-<section id="v-video" hidden><div id="filters"><input id="q" type="search" placeholder="Tìm tên, kịch bản, mô tả" aria-label="Tìm video"><select id="fch" aria-label="Lọc theo kênh"></select><select id="fst" aria-label="Lọc theo trạng thái"></select></div><div id="board"></div></section>
+<section id="v-video" hidden><div id="filters"><input id="q" type="search" placeholder="Tìm tên video" aria-label="Tìm video"><select id="fch" aria-label="Lọc theo kênh"></select><select id="fst" aria-label="Lọc theo trạng thái"></select></div><div id="board"></div></section>
 <section id="v-thongke" hidden><div id="bar"><div id="mode" role="group" aria-label="Cách xem"><button data-m="c">Biểu đồ</button><button data-m="t">Số liệu</button></div><select id="tch" aria-label="Lọc theo kênh"></select><select id="tdays" aria-label="Khoảng thời gian"><option value="">Mọi thời gian</option><option value="7">7 ngày qua</option><option value="30">30 ngày qua</option><option value="90">90 ngày qua</option></select></div>
 <div id="tcmp"></div>
 <div id="goals"></div>
@@ -237,7 +237,7 @@ function rBoard(){
   const q=$('q').value.trim().toLowerCase(),fc=$('fch').value,fs=$('fst').value;
   $('fch').innerHTML='<option value="">Mọi kênh</option>'+chans().map(c=>`<option value="${esc(c.id)}">${esc(c.name)} (${PF[c.pf]||''})</option>`).join('');$('fch').value=D.channels[fc]?fc:'';
   const vs=all('videos').filter(v=>(!q||[v.title,v.script,v.caption].join(' ').toLowerCase().includes(q))&&(!$('fch').value||vch(v).includes($('fch').value)));
-  $('board').innerHTML=ST.map(([k,n],i)=>{if(fs&&fs!==k)return'';const lim=k==='posted'&&!q&&!fs?6:100,l=vs.filter(v=>stKey(v)===k).sort((a,b)=>k==='posted'?byTime(b,a):!a.date?1:!b.date?-1:byTime(a,b));
+  $('board').innerHTML=ST.map(([k,n],i)=>{if(fs&&fs!==k)return'';const lim=100,l=vs.filter(v=>stKey(v)===k).sort((a,b)=>k==='posted'?byTime(b,a):!a.date?1:!b.date?-1:byTime(a,b));
     return`<div class="col" data-s="${k}"><div class="row sp"><h3>${n}</h3><small>${l.length}</small></div>${l.slice(0,lim).map(v=>`<article class="card" draggable="true" data-drag="${esc(v.id)}"><h3><button data-v="${esc(v.id)}">${esc(v.title)}</button></h3><small class="${late(v)?'late-t':''}">${vch(v).map(c=>ic(D.channels[c])+(many(D.channels[c])?' '+esc(D.channels[c].name)+'<br>':'')).join('')} ${v.date?(late(v)?'Trễ, ':'')+dm(v.date):'Chưa xếp lịch'}${v.views!=null?' · '+fmt(v.views)+' xem':''}</small>${v.mc&&k!=='posted'?'<small><b>'+(v.mc.draft?'Nháp trong Metricool':'Metricool sẽ tự đăng')+'</b></small>':''}${ST[i+1]?`<button class="next" data-to="${ST[i+1][0]}" data-id="${esc(v.id)}">Sang ${ST[i+1][1].toLowerCase()}</button>`:''}</article>`).join('')}${l.length>lim?(k==='posted'&&lim===6?`<a class="more" href="#thongke">Xem cả ${l.length} video ở Thống kê</a>`:'<p class="dim">Chỉ hiện 100 video, hãy tìm để xem thêm.</p>'):''}</div>`}).join('');
 }
 function line(s){
@@ -254,7 +254,7 @@ function rChans(){
   $('chs').innerHTML=h;
 }
 function render(){
-  const ok=demo||loaded.size===COLS.length,none=ok&&!Object.keys(D.channels).length&&!Object.keys(D.videos).length,h=['thongke','xuhuong'].includes(location.hash.slice(1))?location.hash.slice(1):'thongke';
+  const ok=demo||loaded.size===COLS.length,none=ok&&!Object.keys(D.channels).length&&!Object.keys(D.videos).length,h=['lich','video','thongke','kenh','ytuong','xuhuong'].includes(location.hash.slice(1))?location.hash.slice(1):'thongke';
   $('demo').hidden=!demo;if(demo){const n=mine().n;$('demot').textContent=n?`Bạn đã thêm ${n} kênh trong lúc xem dữ liệu mẫu, và chúng chưa được lưu.`:'Đang xem dữ liệu mẫu. Mọi thay đổi ở đây sẽ không được lưu.';$('exit').textContent=n?`Lưu ${n} kênh của tôi`:'Dùng dữ liệu của tôi'}$('load').hidden=ok||!!dead;$('warn').hidden=!dead||demo;$('warn').textContent=dead;
   $('empty').hidden=!(none||dead&&!ok);$('first').hidden=!ok;$('es').textContent=ok?'Thêm kênh TikTok hoặc YouTube để xem lượt xem và lịch đăng.':'Số liệu cũ vẫn còn nguyên. Hãy đóng trang rồi mở lại.';$('eh').textContent=ok?'Thêm kênh đầu tiên của bạn':'Chưa mở được dữ liệu của bạn';$('addCh').disabled=$('addV').disabled=!ok;
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -534,7 +534,7 @@ async function sync(auto){tried=true;return;
 }
 const vals=()=>{const o={};for(const e of $('form').elements)if(e.name)e.type==='checkbox'?(o.ch=o.ch||[],e.checked&&o.ch.push(e.value)):o[e.name]=e.value;return o};
 const fill=x=>{for(const e of $('form').elements)if(e.name)e.type==='checkbox'?e.checked=(x.ch||[]).includes(e.value):x[e.name]!=null&&(e.value=x[e.name])};
-function open(d,x){dlg=d;$('tip').hidden=true;$('form').innerHTML=F[d.kind]()+(d.kind==='view'?'':`<p class="err" id="fe" role="alert" hidden></p><div class="row sp"><div>${d.id&&['video','channel'].includes(d.kind)?'<button type="button" class="bare bad" id="del">Xóa</button>':''}</div><div class="row"><button type="button" id="cancel">Hủy</button><button class="main" id="ok">Lưu</button></div></div>`);fill(x);if(d.kind==='video')goodTimes();if(d.kind==='send')sendHint();d.was=JSON.stringify(vals());if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+function open(d,x){if(d.kind==="video")d={kind:"view",id:d.id};if(d.kind!=="view")return;dlg=d;$('tip').hidden=true;$('form').innerHTML=F[d.kind]()+(d.kind==='view'?'':`<p class="err" id="fe" role="alert" hidden></p><div class="row sp"><div>${d.id&&['video','channel'].includes(d.kind)?'<button type="button" class="bare bad" id="del">Xóa</button>':''}</div><div class="row"><button type="button" id="cancel">Hủy</button><button class="main" id="ok">Lưu</button></div></div>`);fill(x);if(d.kind==='video')goodTimes();if(d.kind==='send')sendHint();d.was=JSON.stringify(vals());if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 const close=()=>{$('dlg').close()};
 const newCh=()=>open({kind:'channel'},{pf:'tiktok'}),newV=(x={})=>open({kind:'video'},{status:'idea',...x});
 const bad=(t,f)=>{$('fe').textContent=t;$('fe').hidden=false;const d=$(f)?.closest('details');if(d)d.open=true;$(f)?.focus()};
@@ -576,7 +576,7 @@ document.querySelector('main').onclick=e=>{const b=e.target.closest('button');if
   if(s.ch)open({kind:'channel',id:s.ch},D.channels[s.ch])};
 // kéo thả trên máy tính
 let drag=null;const zone=e=>e.target.closest?.('.cell,.col'),clear=()=>document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));
-addEventListener('dragstart',e=>{const x=e.target.closest?.('[data-drag],.ev');if(!x)return;drag={id:x.dataset.drag||x.dataset.v,from:x.closest('.cell')?.dataset.c};e.dataTransfer.setData('text/plain',drag.id);e.dataTransfer.effectAllowed='move'});
+addEventListener('dragstart',e=>{return e.preventDefault();const x=e.target.closest?.('[data-drag],.ev');if(!x)return;drag={id:x.dataset.drag||x.dataset.v,from:x.closest('.cell')?.dataset.c};e.dataTransfer.setData('text/plain',drag.id);e.dataTransfer.effectAllowed='move'});
 addEventListener('dragover',e=>{const z=drag&&zone(e);clear();if(z){e.preventDefault();z.classList.add('over')}});
 addEventListener('dragend',()=>{drag=null;clear()});
 addEventListener('drop',e=>{const z=drag&&zone(e),g=drag;clear();drag=null;if(!z)return;e.preventDefault();const v=D.videos[g.id];if(!v)return;
